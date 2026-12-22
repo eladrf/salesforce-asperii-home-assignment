@@ -1,0 +1,5 @@
+/* Fixed height so the table scrolls inside the card and the footer stays in view */
+.table-container {
+    height: calc(100vh - 26rem);
+    min-height: 20rem;
+}

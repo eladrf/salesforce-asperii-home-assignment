@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_Phone_Key</name>
+        <label>Set Phone Key</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Phone_Key__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>PhoneKey</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <customErrors>
+        <name>Duplicate_Phone_Error</name>
+        <label>Duplicate Phone Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>The adopter {!Get_Adopter_With_Same_Phone.Name} already uses this phone number. Each adopter needs a unique phone.</errorMessage>
+            <fieldSelection>Phone__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Is_Phone_Taken</name>
+        <label>Is Phone Taken?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_Phone_Key</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Phone Is Free</defaultConnectorLabel>
+        <rules>
+            <name>Phone_Taken</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Adopter_With_Same_Phone</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Duplicate_Phone_Error</targetReference>
+            </connector>
+            <label>Phone Taken</label>
+        </rules>
+    </decisions>
+    <description>Keeps adopter phone numbers unique, whether the adopter is saved from the wizard, the record page, an import or the API. The phone is normalized into Phone Key (only digits remain) so that 050-123 4567 and 0501234567 count as the same number. Phone Key is also a unique field, which covers two saves that happen at the same moment.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>PhoneKey</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(TRIM({!$Record.Phone__c}), &quot; &quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;(&quot;, &quot;&quot;), &quot;)&quot;, &quot;&quot;), &quot;.&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;)</expression>
+    </formulas>
+    <interviewLabel>Adopter Before Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Adopter Before Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Adopter_With_Same_Phone</name>
+        <label>Get Adopter With Same Phone</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_Phone_Taken</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Phone_Key__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>PhoneKey</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Adopter__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Adopter_With_Same_Phone</targetReference>
+        </connector>
+        <filterFormula>ISNEW() || ISCHANGED({!$Record.Phone__c})</filterFormula>
+        <object>Adopter__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

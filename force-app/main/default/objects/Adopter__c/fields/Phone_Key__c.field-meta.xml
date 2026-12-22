@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Phone_Key__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Phone with spaces, dashes, dots and brackets removed. Filled by the Adopter Before Save flow. The unique flag makes sure two adopters can never share a phone, whichever way the record is saved.</description>
+    <externalId>true</externalId>
+    <label>Phone Key</label>
+    <length>40</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

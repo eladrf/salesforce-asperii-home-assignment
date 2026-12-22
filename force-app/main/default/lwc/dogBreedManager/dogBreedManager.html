@@ -1,0 +1,85 @@
+<template>
+    <lightning-card title="Dog Breeds" icon-name="custom:custom1">
+        
+        <!-- Upper Buttons -->
+        <div slot="actions">
+            <lightning-button-group>
+                <lightning-button
+                    label={createSelectedLabel}
+                    icon-name="utility:add"
+                    disabled={isCreateSelectedDisabled}
+                    onclick={handleCreateSelected}
+                ></lightning-button>
+                <lightning-button
+                    label={deleteSelectedLabel}
+                    icon-name="utility:delete"
+                    variant="destructive-text"
+                    disabled={isDeleteSelectedDisabled}
+                    onclick={handleDeleteSelected}
+                ></lightning-button>
+            </lightning-button-group>
+        </div>
+
+        <!-- search -->
+        <div class="slds-p-horizontal_medium slds-p-bottom_small">
+            <div class="slds-grid slds-wrap slds-grid_vertical-align-end slds-gutters_x-small">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-input
+                        type="search"
+                        label="Search this page"
+                        placeholder="Search by breed name"
+                        value={searchTerm}
+                        onchange={handleSearch}
+                    ></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3 slds-text-body_small slds-text-color_weak slds-p-top_x-small">
+                    {summary}
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container slds-is-relative">
+            <!-- ***spinner -->
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+
+            <!-- ***errorMessage -->
+            <template lwc:if={errorMessage}>
+                <div class="slds-p-around_medium slds-text-color_error">{errorMessage}</div>
+            </template>
+
+            <!-- ***datatable -->
+            <template lwc:elseif={hasRows}>
+                <lightning-datatable
+                    key-field="apiId"
+                    data={tableData}
+                    columns={columns}
+                    selected-rows={selectedRowKeys}
+                    sorted-by={sortedBy}
+                    sorted-direction={sortDirection}
+                    default-sort-direction="asc"
+                    column-widths-mode="auto"
+                    onsort={handleSort}
+                    onrowselection={handleRowSelection}
+                    onrowaction={handleRowAction}
+                ></lightning-datatable>
+            </template>
+            <template lwc:elseif={breeds.length}>
+                <div class="slds-p-around_medium slds-text-color_weak">{emptyMessage}</div>
+            </template>
+        </div>
+
+        <div slot="footer">
+            <c-dog-breeds-pagination
+                current-page={currentPage}
+                last-page={lastPage}
+                has-previous={hasPrevious}
+                has-next={hasNext}
+                disabled={isLoading}
+                onprevious={handlePrevious}
+                onnext={handleNext}
+            ></c-dog-breeds-pagination>
+        </div>
+    </lightning-card>
+</template>

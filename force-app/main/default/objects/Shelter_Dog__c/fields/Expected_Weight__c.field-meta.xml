@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Expected_Weight__c</fullName>
+    <description>Average weight of the breed for the dog&apos;s sex. Blank when the breed has no weight for that sex.</description>
+    <externalId>false</externalId>
+    <formula>CASE(Sex__c,
+  &quot;Male&quot;, Breed__r.Male_Average_Weight__c,
+  &quot;Female&quot;, Breed__r.Female_Average_Weight__c,
+  NULL
+)</formula>
+    <inlineHelpText>Calculated from the breed and the dog&apos;s sex, in kg.</inlineHelpText>
+    <label>Expected Weight (kg)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>1</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

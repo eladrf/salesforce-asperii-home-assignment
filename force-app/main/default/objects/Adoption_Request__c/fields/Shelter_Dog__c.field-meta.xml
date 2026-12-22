@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shelter_Dog__c</fullName>
+    <description>Master detail so the approval process can update the dog&apos;s status in the same step as the request.</description>
+    <label>Dog</label>
+    <referenceTo>Shelter_Dog__c</referenceTo>
+    <relationshipLabel>Adoption Requests</relationshipLabel>
+    <relationshipName>Adoption_Requests</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>true</writeRequiresMasterRead>
+</CustomField>

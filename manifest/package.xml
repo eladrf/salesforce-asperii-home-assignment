@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- Part 1: dog breeds from the Dog API -->
+    <types>
+        <members>DogApiMock</members>
+        <members>DogApiService</members>
+        <members>DogApiServiceTest</members>
+        <members>DogBreed</members>
+        <members>DogBreedController</members>
+        <members>DogBreedControllerTest</members>
+        <members>DogBreedPage</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>dogBreedManager</members>
+        <members>dogBreedsPagination</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
+        <members>Dog_API</members>
+        <name>ExternalCredential</name>
+    </types>
+    <types>
+        <members>Dog_API</members>
+        <name>NamedCredential</name>
+    </types>
+
+    <!-- Objects with their fields, list views and compact layouts -->
+    <types>
+        <members>Dog_Breed__c</members>
+        <members>Shelter_Dog__c</members>
+        <members>Adopter__c</members>
+        <members>Adoption_Request__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Dog_Breed__c-Dog Breed Layout</members>
+        <members>Shelter_Dog__c-Shelter Dog Layout</members>
+        <members>Adopter__c-Adopter Layout</members>
+        <members>Adoption_Request__c-Adoption Request Layout</members>
+        <name>Layout</name>
+    </types>
+
+    <!-- Part 2: adoption process -->
+    <types>
+        <members>Adoption_Wizard</members>
+        <members>Adopter_Before_Save</members>
+        <members>Adoption_Request_Before_Save</members>
+        <members>Adoption_Request_After_Save</members>
+        <name>Flow</name>
+    </types>
+    <types>
+        <members>Adoption_Request__c.Coordinator_Approval</members>
+        <name>ApprovalProcess</name>
+    </types>
+    <types>
+        <members>Adoption_Request__c</members>
+        <name>Workflow</name>
+    </types>
+    <types>
+        <members>Adoption_Wizard</members>
+        <name>FlexiPage</name>
+    </types>
+
+    <!-- App, tabs and branding -->
+    <types>
+        <members>Dog_Adoption</members>
+        <name>CustomApplication</name>
+    </types>
+    <types>
+        <members>Breed_Catalog</members>
+        <members>Adoption_Wizard</members>
+        <members>Dog_Breed__c</members>
+        <members>Shelter_Dog__c</members>
+        <members>Adopter__c</members>
+        <members>Adoption_Request__c</members>
+        <name>CustomTab</name>
+    </types>
+    <types>
+        <members>DogPaw</members>
+        <name>ContentAsset</name>
+    </types>
+    <types>
+        <members>Dog_Adoption</members>
+        <name>BrandingSet</name>
+    </types>
+    <types>
+        <members>Dog_Adoption</members>
+        <name>LightningExperienceTheme</name>
+    </types>
+
+    <!-- Permissions -->
+    <types>
+        <members>Dog_Breed_Manager</members>
+        <members>Adoption_Coordinator</members>
+        <members>Adoption_Volunteer</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>65.0</version>
+</Package>

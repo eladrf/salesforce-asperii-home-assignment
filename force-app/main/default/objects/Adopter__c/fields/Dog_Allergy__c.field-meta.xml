@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dog_Allergy__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>Someone in the family is allergic to dogs. The wizard will offer only dogs of hypoallergenic breeds.</inlineHelpText>
+    <label>Dog Allergy in the Family</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

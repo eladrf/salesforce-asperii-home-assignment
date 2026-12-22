@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dog_API_Id__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Breed id in the Dog API. Used to match API results to existing records and to upsert without creating duplicates. Empty for breeds that were added by hand.</description>
+    <externalId>true</externalId>
+    <label>Dog API Id</label>
+    <length>36</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

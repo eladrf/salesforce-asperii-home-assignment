@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shelter_Dog_Compact</fullName>
+    <fields>Name</fields>
+    <fields>Breed__c</fields>
+    <fields>Status__c</fields>
+    <fields>Expected_Weight__c</fields>
+    <label>Shelter Dog Compact</label>
+</CompactLayout>
